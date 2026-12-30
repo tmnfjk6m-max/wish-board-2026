@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>2026「人人豆·能成高手」社群许愿板</title>
-<meta name="description" content="投 0.99 元，把愿望写上看板。2026 人人豆·能成高手 社群许愿板：先写愿望 → 支付宝 / 微信扫码投币 0.99 元 → 上榜领许愿编号；凭编号可回看自己的愿望、核验微信消费后修改内文（最多 5 次），一键生成 9:16 许愿卡同步到抖音作品。">
+<meta name="description" content="写下愿望，直接上榜。2026 人人豆·能成高手 社群许愿板：填个称呼、写一句愿望，一键送上看板并领 6 位许愿编号（可回看、修改内文最多 5 次）；一键生成 9:16 许愿卡同步到抖音作品。许愿免费，欢迎自由捐款支持（不限金额）。">
 <meta name="theme-color" content="#F5B62E">
 <meta property="og:title" content="2026「人人豆·能成高手」社群许愿板">
-<meta property="og:description" content="投 0.99 元，把愿望写上看板：先写愿望 → 扫码投币 → 上榜领许愿编号；凭编号回看、核验微信消费后可修改 5 次。">
+<meta property="og:description" content="写下愿望，直接上榜：填称呼＋愿望一键送出，领 6 位许愿编号（可回看、改 5 次），生成 9:16 许愿卡。许愿免费，自由捐款支持。">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/keyvisual.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5B62E' stroke='%2312283B' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23E8502A'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='20' font-weight='900' fill='%23FFF3D0'%3E0.99%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5B62E' stroke='%2312283B' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23E8502A'/%3E%3Ctext x='32' y='37' text-anchor='middle' font-size='16' font-weight='900' fill='%23FFF3D0'%3E愿%3C/text%3E%3C/svg%3E">
 <style>
 /* ============================================================
    2026「人人豆·能成高手」社群许愿板
@@ -137,6 +137,27 @@ h2{margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:.02em}
 .my-wish-bar input{width:132px;border:none;border-bottom:2px dashed rgba(18,40,59,.4);background:transparent;font:inherit;font-size:14px;font-weight:800;padding:4px 2px;outline:none;letter-spacing:.12em}
 .my-wish-bar input:focus{border-bottom-color:var(--orange)}
 
+/* ---------- 自由捐款 ---------- */
+.donate-wrap{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,32px) clamp(40px,5vw,60px)}
+.donate-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(16px,3vw,40px);align-items:center;background:var(--paper);border:3px solid var(--ink);border-radius:22px;padding:clamp(18px,3vw,34px);box-shadow:8px 9px 0 rgba(18,40,59,.22)}
+.donate-copy h2{margin:0 0 8px}
+.donate-lead{margin:0;font-size:15px;line-height:1.85;color:rgba(18,40,59,.82)}
+.donate-lead b{color:var(--orange)}
+.donate-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.donate-badge{font-size:12px;font-weight:900;padding:6px 12px;border-radius:999px;background:#fff;border:2px solid var(--ink);box-shadow:2px 2px 0 rgba(18,40,59,.2)}
+.donate-panel{max-width:330px;margin:0 auto;width:100%}
+.donate-panel .pay-tabs{margin-top:0}
+.pay-tabs{display:flex;gap:8px;margin:2px 0 12px}
+.pay-tab{flex:1;padding:12px 8px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;color:var(--ink)}
+.pay-tab.is-active{background:var(--ink);color:#FFF3D0}
+.pay-tab[data-pay="alipay"].is-active{background:#1677FF;border-color:#1677FF;color:#fff}
+.pay-tab[data-pay="wechat"].is-active{background:#07A64B;border-color:#07A64B;color:#fff}
+.qr-box{position:relative;display:flex;justify-content:center;background:#fff;border:3px solid rgba(18,40,59,.16);border-radius:16px;padding:10px;margin:0 auto 10px;max-width:300px}
+.qr-box img{display:block;width:100%;max-width:280px;height:auto;border-radius:8px}
+.amount{position:absolute;right:-10px;top:-14px;background:var(--orange);color:#fff;font-weight:900;font-size:18px;padding:5px 13px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.pay-hint{margin:2px 0 4px;font-size:15px;font-weight:800;text-align:center}
+.pay-tip{margin:0 0 8px;font-size:12.5px;line-height:1.6;text-align:center;color:rgba(18,40,59,.66)}
+
 /* ---------- 三步说明 ---------- */
 .steps{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,32px) clamp(44px,6vw,70px)}
 .steps h2{margin-bottom:18px}
@@ -161,22 +182,6 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
 .modal-card{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--cream);border:5px solid var(--ink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:modalIn .22s ease both}
 @keyframes modalIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
 .modal-x{position:absolute;right:12px;top:10px;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font-size:17px;font-weight:900;cursor:pointer;line-height:1;color:var(--ink)}
-.stepper{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px;font-size:13px;font-weight:800;color:rgba(18,40,59,.42);flex-wrap:wrap}
-.stepper li{padding:5px 10px;border-radius:999px;background:rgba(18,40,59,.08)}
-.stepper li.on{background:var(--orange);color:#FFF3D0}
-.step h3{margin:4px 0 10px;font-size:21px;font-weight:900}
-.pay-tabs{display:flex;gap:8px;margin:2px 0 12px}
-.pay-tab{flex:1;padding:12px 8px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;color:var(--ink)}
-.pay-tab.is-active{background:var(--ink);color:#FFF3D0}
-.pay-tab[data-pay="alipay"].is-active{background:#1677FF;border-color:#1677FF;color:#fff}
-.pay-tab[data-pay="wechat"].is-active{background:#07A64B;border-color:#07A64B;color:#fff}
-.pay-wish-preview{background:#fff;border:2px dashed rgba(18,40,59,.35);border-radius:12px;padding:8px 12px;margin:0 0 10px;font-size:14px;line-height:1.6}
-.pay-wish-preview b{display:block;font-size:11px;letter-spacing:.1em;color:rgba(18,40,59,.55);font-weight:800}
-.qr-box{position:relative;display:flex;justify-content:center;background:#fff;border:3px solid rgba(18,40,59,.16);border-radius:16px;padding:10px;margin:0 auto 10px;max-width:300px}
-.qr-box img{display:block;width:100%;max-width:280px;height:auto;border-radius:8px}
-.amount{position:absolute;right:-10px;top:-14px;background:var(--orange);color:#fff;font-weight:900;font-size:20px;padding:5px 13px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.22)}
-.pay-hint{margin:2px 0 4px;font-size:15px;font-weight:800;text-align:center}
-.pay-tip{margin:0 0 8px;font-size:12.5px;line-height:1.6;text-align:center;color:rgba(18,40,59,.66)}
 .fineprint{margin:10px 0 0;font-size:11.5px;line-height:1.65;color:rgba(18,40,59,.55)}
 .field{display:block;margin:10px 0}
 .field span{display:block;font-weight:900;font-size:14px;margin-bottom:5px}
@@ -187,8 +192,8 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
 .quick{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
 .quick button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
 .quick button:hover{background:var(--sun)}
-.step3 h3{margin-top:6px}
-.step3 .lead{margin:0 0 8px;font-size:14px;line-height:1.7;color:rgba(18,40,59,.8)}
+.modal-card h3{margin:4px 0 10px;font-size:21px;font-weight:900}
+.lead{margin:0 0 8px;font-size:14px;line-height:1.7;color:rgba(18,40,59,.8)}
 .code-box{background:#fff;border:4px dashed var(--ink);border-radius:16px;padding:10px 12px 12px;text-align:center;margin:8px 0 6px}
 .code-cap{font-size:12px;font-weight:900;letter-spacing:.22em;color:rgba(18,40,59,.6)}
 .code-big{font-size:46px;font-weight:900;letter-spacing:.14em;line-height:1.2;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -209,15 +214,9 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
 .mw-name{margin:0;text-align:right;font-weight:800;font-size:13px;color:rgba(18,40,59,.72)}
 .mw-state{font-size:13.5px;font-weight:800;line-height:1.6;margin:8px 0}
 .mw-form{margin:8px 0 0}
-.mw-form input,.mw-form textarea{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:3px solid var(--ink);background:#fff;color:var(--ink);outline:none}
-.mw-form textarea{resize:none;line-height:1.5}
+.mw-form textarea{width:100%;font-family:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:3px solid var(--ink);background:#fff;color:var(--ink);outline:none;resize:none;line-height:1.5}
 .mw-row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 .mw-row .btn{flex:1;min-width:130px}
-.admin-row{border:2.5px solid var(--ink);border-radius:12px;background:#fff;padding:10px 12px;margin:8px 0}
-.admin-row p{margin:2px 0;font-size:13.5px;line-height:1.5}
-.admin-row .who{font-weight:900}
-.admin-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
-.admin-actions .btn{flex:1;min-width:110px;font-size:14px;padding:9px 12px}
 
 /* ---------- 响应式 ---------- */
 @media (max-width:880px){
@@ -226,6 +225,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
   .hero-visual figcaption{display:none}
   .hero-title{text-shadow:5px 5px 0 var(--orange), 9px 9px 0 rgba(18,40,59,.18)}
   .step-grid{grid-template-columns:1fr}
+  .donate-in{grid-template-columns:1fr}
   .board-head{align-items:flex-start}
 }
 @media (max-width:520px){
@@ -260,16 +260,16 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
         <span class="chip chip-orange">社群许愿板</span>
       </div>
       <h1 class="hero-title">能成高手</h1>
-      <p class="hero-lead">投 <strong>0.99</strong> 元，把愿望写上看板</p>
-      <p class="hero-sub">先写下愿望 → 支付宝 / 微信扫码投币 → 上榜领许愿编号；凭编号可回看自己的愿望、核验微信消费后修改内文（最多 5 次），并生成 9:16 许愿卡<em>同步到我的抖音作品</em>。</p>
+      <p class="hero-lead">写下愿望，直接上榜</p>
+      <p class="hero-sub">填个称呼、写一句愿望，按下送出立即贴上看板，领 6 位许愿编号（可回看、可修改 5 次）。许愿免费，欢迎<a href="#donate" style="color:inherit;font-weight:900">自由捐款</a>支持；9:16 许愿卡<em>同步到我的抖音作品</em>。</p>
       <div class="hero-cta">
-        <button type="button" class="btn btn-primary" data-open-wish>🪙 投 0.99 元 · 我要许愿</button>
+        <button type="button" class="btn btn-primary" data-open-wish>✍️ 写下愿望</button>
         <a class="btn btn-ghost" href="#board">先看看看板</a>
       </div>
       <div class="hero-stat">已有 <b data-stat>0</b> 个愿望上榜</div>
     </div>
     <figure class="hero-visual">
-      <img src="assets/keyvisual.jpg" width="1200" height="1599" alt="2026 人人豆 能成高手 社群许愿板 主视觉：豆金黄底、深墨蓝大字、许愿看板与 0.99 豆形代币">
+      <img src="assets/keyvisual.jpg" width="1200" height="1599" alt="2026 人人豆 能成高手 社群许愿板 主视觉：豆金黄底、深墨蓝大字、许愿看板与自由捐款豆形代币">
       <figcaption>2026 人人豆 · 能成高手 社群许愿板</figcaption>
     </figure>
   </section>
@@ -301,6 +301,34 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     </div>
   </section>
 
+  <!-- ===== 自由捐款 ===== -->
+  <section class="donate-wrap" id="donate">
+    <div class="donate-in">
+      <div class="donate-copy">
+        <p class="kicker">FREE · DONATE</p>
+        <h2>自由捐款</h2>
+        <p class="donate-lead">许愿<strong>免费</strong>：写完愿望直接送出就上榜。<br>觉得这块许愿板好玩，欢迎随心捐款支持（支付宝／微信），<b>金额不限</b>，捐不捐都不影响许愿与上榜。</p>
+        <div class="donate-badges">
+          <span class="donate-badge">💛 随心捐</span>
+          <span class="donate-badge">不限金额</span>
+          <span class="donate-badge">不捐款也能许愿</span>
+        </div>
+      </div>
+      <div class="donate-panel">
+        <div class="pay-tabs" role="tablist" aria-label="选择捐款方式">
+          <button type="button" class="pay-tab is-active" data-pay="alipay" role="tab" aria-selected="true">支付宝</button>
+          <button type="button" class="pay-tab" data-pay="wechat" role="tab" aria-selected="false">微信支付</button>
+        </div>
+        <div class="qr-box">
+          <img id="qrImg" src="assets/qr-alipay.jpg" alt="支付宝收款二维码" width="720" height="748">
+          <span class="amount">随心</span>
+        </div>
+        <p class="pay-hint" id="payHint">打开支付宝 → 扫一扫 → 自由捐款</p>
+        <p class="pay-tip">手机用户：长按或截图保存二维码，再到 App「扫一扫」相册识别</p>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== 三步说明 ===== -->
   <section class="steps">
     <h2>怎么许愿？</h2>
@@ -308,17 +336,17 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       <div class="step-card">
         <div class="step-num">1</div>
         <h3>写下你的愿望</h3>
-        <p>先填个称呼，写一句 40 字以内的愿望。比如「我要变强」「心想事成」「上岸成功」。</p>
+        <p>填个称呼，写一句 40 字以内的愿望。比如「我要变强」「心想事成」「上岸成功」。</p>
       </div>
       <div class="step-card">
         <div class="step-num">2</div>
-        <h3>扫码投币 0.99 元</h3>
-        <p>支付宝或微信都可以，扫一扫付款 <b>0.99 元</b>，付完按「我已付款，送出上传」；手机用户可长按或截图保存二维码，再到 App「扫一扫」相册识别。</p>
+        <h3>送出，直接上榜</h3>
+        <p>按下「送出愿望」立刻贴上许愿看板——<b>许愿免费</b>，不需要付款。喜欢可以到「自由捐款」随心支持。</p>
       </div>
       <div class="step-card">
         <div class="step-num">3</div>
-        <h3>上榜领许愿编号</h3>
-        <p>上榜后给你 6 位<b>许愿编号</b>：凭编号回看自己的愿望、核验微信消费后修改内文（最多 5 次），还可保存 9:16 许愿卡发到抖音作品。</p>
+        <h3>领许愿编号 + 许愿卡</h3>
+        <p>上榜即得 6 位<b>许愿编号</b>：凭编号回看自己的愿望、修改内文最多 5 次；还可保存 9:16 许愿卡发到抖音作品。</p>
       </div>
     </div>
   </section>
@@ -328,11 +356,10 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     <div class="foot-in">
       <div>
         <div class="foot-brand">2026 人人豆 · 能成高手 · 社群许愿板</div>
-        <p class="foot-note">本页为静态网页：扫码付款后自助确认上榜（不即时对账）；许愿内容公开展示，请勿写入个人隐私。看板数据保存在公开云端文本库（textdb.online），载入失败时仅存本机。修改内文须先以微信ID核验消费（由板主对照微信收款记录核实）。</p>
+        <p class="foot-note">本页为静态网页：许愿免费、送出即上榜；自由捐款为自愿性质（不限金额、不自动对账）。许愿内容公开展示，请勿写入个人隐私。看板数据保存在公开云端文本库（textdb.online），载入失败时仅存本机。</p>
       </div>
       <div class="foot-links">
         <button type="button" id="copyLinkBtn">复制看板链接</button>
-        <button type="button" id="adminBtn">板主核验</button>
         <a href="https://gitee.com/tmnfjk6m/wish-board-2026" target="_blank" rel="noopener">Gitee 仓库</a>
         <a href="https://github.com/tmnfjk6m-max/wish-board-2026" target="_blank" rel="noopener">GitHub 仓库</a>
       </div>
@@ -340,20 +367,15 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
   </footer>
 </div>
 
-<!-- ===== 许愿弹窗（① 写愿望 → ② 扫码投币 → ③ 许愿编号） ===== -->
+<!-- ===== 许愿弹窗（写下愿望 → 送出直接上榜 → 许愿编号） ===== -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
   <div class="modal-backdrop" data-close></div>
   <div class="modal-card">
     <button type="button" class="modal-x" data-close aria-label="关闭">✕</button>
-    <ol class="stepper" id="stepper">
-      <li data-step="1" class="on">1 写愿望</li>
-      <li data-step="2">2 投币</li>
-      <li data-step="3">3 许愿编号</li>
-    </ol>
 
-    <!-- 第 1 步：写愿望 -->
-    <section class="step step1" data-panel="1">
-      <h3 id="modalTitle">第 1 步 · 写下你的愿望</h3>
+    <!-- 输入 -->
+    <div id="wishForm">
+      <h3 id="modalTitle">写下你的愿望</h3>
       <label class="field">
         <span>许愿称呼（最多 12 字）</span>
         <input id="nameInput" type="text" maxlength="12" autocomplete="off" placeholder="例如：豆豆 / 阿强">
@@ -371,36 +393,18 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
         <button type="button">健康平安</button>
         <button type="button">能成高手</button>
       </div>
-      <button type="button" class="btn btn-primary btn-block" id="toPayBtn">下一步：扫码投币 0.99 元 →</button>
-    </section>
+      <button type="button" class="btn btn-primary btn-block" id="submitWishBtn">送出愿望 · 直接上榜</button>
+      <p class="fineprint">许愿免费，送出即上榜，马上得到 6 位许愿编号；可凭编号回看、修改内文最多 5 次。</p>
+    </div>
 
-    <!-- 第 2 步：扫码投币 -->
-    <section class="step step2" data-panel="2" hidden>
-      <h3>第 2 步 · 扫码投币 0.99 元</h3>
-      <div class="pay-wish-preview"><b>你的愿望</b><span id="payWishPreview">—</span></div>
-      <div class="pay-tabs" role="tablist" aria-label="选择付款方式">
-        <button type="button" class="pay-tab is-active" data-pay="alipay" role="tab" aria-selected="true">支付宝</button>
-        <button type="button" class="pay-tab" data-pay="wechat" role="tab" aria-selected="false">微信支付</button>
-      </div>
-      <div class="qr-box">
-        <img id="qrImg" src="assets/qr-alipay.jpg" alt="支付宝收款二维码" width="720" height="748">
-        <span class="amount">¥0.99</span>
-      </div>
-      <p class="pay-hint" id="payHint">打开支付宝 → 扫一扫 → 付款 0.99 元</p>
-      <p class="pay-tip">手机用户：长按或截图保存二维码，再到 App「扫一扫」相册识别</p>
-      <button type="button" class="btn btn-primary btn-block" id="submitWishBtn">我已付款 0.99 元，送出上传 →</button>
-      <button type="button" class="btn btn-link" id="backBtn1">← 回上一步改愿望</button>
-      <p class="fineprint">本站为静态网页，付款后自助确认上榜（不自动对账）；付款备注可写你的许愿称呼。</p>
-    </section>
-
-    <!-- 第 3 步：许愿编号 -->
-    <section class="step step3" data-panel="3" hidden>
+    <!-- 上榜成功 -->
+    <div id="wishSuccess" hidden>
       <h3>🎉 你的愿望已上榜！</h3>
       <div class="code-box">
         <div class="code-cap">你的许愿编号</div>
         <div class="code-big" id="codeShow">000000</div>
         <button type="button" class="btn btn-ghost btn-small" id="copyCodeBtn">复制编号</button>
-        <p class="fineprint">凭此编号可打开「我的许愿板」：回看自己的愿望；输入微信ID核验消费后，可修改内文最多 5 次。</p>
+        <p class="fineprint">凭此编号可打开「我的许愿板」：回看自己的愿望，并修改内文最多 5 次。</p>
       </div>
       <p class="lead">保存这张 9:16 许愿卡，发到你的抖音作品，让更多人一起许愿。</p>
       <canvas id="cardCanvas" width="1080" height="1920" aria-label="你的许愿卡"></canvas>
@@ -414,7 +418,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
           <button type="button" class="btn btn-link" id="doneBtn">回到看板</button>
         </div>
       </div>
-    </section>
+    </div>
   </div>
 </div>
 
@@ -428,30 +432,10 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
   </div>
 </div>
 
-<!-- ===== 板主核验弹窗 ===== -->
-<div class="modal" id="adminModal" role="dialog" aria-modal="true" hidden>
-  <div class="modal-backdrop" data-close-admin></div>
-  <div class="modal-card">
-    <button type="button" class="modal-x" data-close-admin aria-label="关闭">✕</button>
-    <h3 style="margin:4px 0 6px;font-size:21px;font-weight:900">板主核验</h3>
-    <div id="adminGate">
-      <label class="field"><span>管理码</span>
-        <input id="adminCodeInput" type="password" inputmode="numeric" placeholder="输入管理码" autocomplete="off">
-      </label>
-      <button type="button" class="btn btn-primary btn-block" id="adminLoginBtn">进入核验清单</button>
-    </div>
-    <div id="adminPanel" hidden>
-      <p class="fineprint" style="margin-top:0">待核验清单：请对照微信收款记录（¥0.99）核实后，按「已核实收款」解锁该愿望的修改。</p>
-      <div id="adminList"></div>
-      <button type="button" class="btn btn-link" id="adminCloseBtn">关闭</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <noscript>
-  <p style="text-align:center;font-weight:700;padding:20px">本页的许愿看板与扫码投币需要开启 JavaScript 才能使用。</p>
+  <p style="text-align:center;font-weight:700;padding:20px">本页的许愿看板与提交愿望需要开启 JavaScript 才能使用。</p>
 </noscript>
 
 <script>
@@ -464,19 +448,18 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
   var CLOUD_KEY = 'xuyuanban2026-f5cd2fb7ba146e6433';
   var CLOUD_BASE = 'https://textdb.online/';
   var CLOUD_URL = CLOUD_BASE + CLOUD_KEY;
-  var LS_WISHES = 'wishboard2026.wishes.v2';
-  var LS_PENDING = 'wishboard2026.pending.v2';
-  var ADMIN_CODE = '739105';
+  var LS_WISHES = 'wishboard2026.wishes.v3';
+  var LS_PENDING = 'wishboard2026.pending.v3';
   var MAX_WISHES = 200, MAX_TEXT = 40, MAX_NAME = 12, MAX_EDITS = 5;
   var PALETTE = ['#F26D63','#8ED1F5','#A9E5C8','#BBA6E8','#FFCB4F','#F7A8C4','#FF9F6B'];
   var SEEDS = [
-    {id:'seed-1', code:'100001', name:'人人豆', text:'我要变强', ts:1798604600000, upd:1798604600000, pay:'alipay', seed:1, edits:0, wxid:'', verify:'none'},
-    {id:'seed-2', code:'100002', name:'豆友',   text:'心想事成', ts:1798604601000, upd:1798604601000, pay:'wechat', seed:1, edits:0, wxid:'', verify:'none'},
-    {id:'seed-3', code:'100003', name:'豆友',   text:'上岸成功', ts:1798604602000, upd:1798604602000, pay:'alipay', seed:1, edits:0, wxid:'', verify:'none'}
+    {id:'seed-1', code:'100001', name:'人人豆', text:'我要变强', ts:1798604600000, upd:1798604600000, seed:1, edits:0},
+    {id:'seed-2', code:'100002', name:'豆友',   text:'心想事成', ts:1798604601000, upd:1798604601000, seed:1, edits:0},
+    {id:'seed-3', code:'100003', name:'豆友',   text:'上岸成功', ts:1798604602000, upd:1798604602000, seed:1, edits:0}
   ];
   var QR = {
-    alipay:{src:'assets/qr-alipay.jpg', alt:'支付宝收款二维码', hint:'打开支付宝 → 扫一扫 → 付款 0.99 元'},
-    wechat:{src:'assets/qr-wechat.jpg', alt:'微信收款二维码',   hint:'打开微信 → 扫一扫 → 付款 0.99 元'}
+    alipay:{src:'assets/qr-alipay.jpg', alt:'支付宝收款二维码', hint:'打开支付宝 → 扫一扫 → 自由捐款'},
+    wechat:{src:'assets/qr-wechat.jpg', alt:'微信收款二维码',   hint:'打开微信 → 扫一扫 → 自由捐款'}
   };
 
   function $(s, root){ return (root||document).querySelector(s); }
@@ -488,7 +471,6 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
   var wishes = [];
   var pending = [];
   var cloudMode = 'loading'; // loading | ok | off
-  var payMethod = 'alipay';
   var lastWish = null;
   var myCode = '', myWish = null, editing = false;
 
@@ -510,11 +492,8 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     var code = String(w.code||'').replace(/\D/g,'').slice(0,6);
     if(code.length < 6) code = String(hash(id) % 900000 + 100000);
     var edits = parseInt(w.edits, 10); if(!(edits >= 0)) edits = 0; if(edits > MAX_EDITS) edits = MAX_EDITS;
-    var wxid = sliceChars(clean(w.wxid), 40);
-    var verify = (w.verify === 'verified' || w.verify === 'pending' || w.verify === 'rejected') ? w.verify : 'none';
     var upd = isFinite(+w.upd) ? +w.upd : ts;
-    return { id:id, code:code, name:name, text:text, ts:ts, upd:upd, pay:(w.pay === 'wechat' ? 'wechat' : 'alipay'),
-             seed:(w.seed ? 1 : 0), edits:edits, wxid:wxid, verify:verify };
+    return { id:id, code:code, name:name, text:text, ts:ts, upd:upd, seed:(w.seed ? 1 : 0), edits:edits };
   }
   function mergeWishes(){
     var map = new Map(), i, j, list, n, old;
@@ -552,9 +531,9 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       var r = await fetch(CLOUD_URL + '?t=' + Date.now(), {cache:'no-store', signal:ctl.signal});
       if(!r.ok) throw new Error('http ' + r.status);
       var txt = (await r.text()).trim();
-      if(!txt) return {v:2, wishes:[]};
+      if(!txt) return {v:3, wishes:[]};
       var doc = JSON.parse(txt);
-      if(!doc || !Array.isArray(doc.wishes)) return {v:2, wishes:[]};
+      if(!doc || !Array.isArray(doc.wishes)) return {v:3, wishes:[]};
       return doc;
     } finally { clearTimeout(timer); }
   }
@@ -585,7 +564,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       var ids = new Set(doc.wishes.map(function(w){ return w.id; }));
       pending.forEach(function(w){ if(!ids.has(w.id)) doc.wishes.push(w); });
       doc.wishes = doc.wishes.slice(-MAX_WISHES);
-      doc.v = 2; doc.updated = new Date().toISOString();
+      doc.v = 3; doc.updated = new Date().toISOString();
       await putCloud(doc);
       pending = []; savePending();
       return true;
@@ -617,7 +596,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       var merged = Object.assign({}, doc.wishes[i], patch);
       merged.upd = Date.now();
       doc.wishes[i] = merged;
-      doc.v = 2; doc.updated = new Date().toISOString();
+      doc.v = 3; doc.updated = new Date().toISOString();
       await putCloud(doc);
       wishes = mergeWishes(wishes, [merged]);
       saveLocal(); render();
@@ -653,44 +632,38 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       var t = document.createElement('p'); t.className = 'note-text'; t.textContent = w.text;
       var n = document.createElement('p'); n.className = 'note-name'; n.textContent = '—— ' + w.name;
       var b = document.createElement('span'); b.className = 'note-badge';
-      b.textContent = 'No.' + w.code + ' · 已投币 ¥0.99' + (w.edits ? (' · 已改' + w.edits + '次') : '');
+      b.textContent = 'No.' + w.code + (w.edits ? (' · 已改' + w.edits + '次') : '');
       el.appendChild(t); el.appendChild(n); el.appendChild(b);
       box.appendChild(el);
     });
   }
 
   /* ============================================================
-     许愿弹窗流程（1 写愿望 → 2 扫码投币 → 3 许愿编号）
+     许愿弹窗（输入 → 送出直接上榜 → 许愿编号）
      ============================================================ */
   var modal = $('#modal');
 
   function openModal(){
     modal.hidden = false;
     document.documentElement.style.overflow = 'hidden';
-    showStep(1);
+    $('#wishForm').hidden = false;
+    $('#wishSuccess').hidden = true;
+    var card = $('.modal-card', modal);
+    if(card && card.scrollTo) card.scrollTo(0,0);
   }
   function closeModal(){
     modal.hidden = true;
     document.documentElement.style.overflow = '';
   }
-  function showStep(n){
-    $all('.step', modal).forEach(function(sec){ sec.hidden = (sec.getAttribute('data-panel') !== String(n)); });
-    $all('#stepper li').forEach(function(li){
-      var s = +li.getAttribute('data-step');
-      li.classList.toggle('on', s === n);
-    });
-    var card = $('.modal-card', modal);
-    if(card && card.scrollTo) card.scrollTo(0,0);
-  }
 
   function setPay(method){
-    payMethod = (method === 'wechat') ? 'wechat' : 'alipay';
-    $all('.pay-tab', modal).forEach(function(tab){
-      var on = tab.getAttribute('data-pay') === payMethod;
+    var m = (method === 'wechat') ? 'wechat' : 'alipay';
+    $all('.pay-tab').forEach(function(tab){
+      var on = tab.getAttribute('data-pay') === m;
       tab.classList.toggle('is-active', on);
       tab.setAttribute('aria-selected', on ? 'true' : 'false');
     });
-    var info = QR[payMethod];
+    var info = QR[m];
     var img = $('#qrImg');
     img.src = info.src; img.alt = info.alt;
     $('#payHint').textContent = info.hint;
@@ -704,35 +677,31 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     return String(Date.now()).slice(-6);
   }
 
-  function goStep2(){
+  async function submitWish(){
     var text = sliceChars(clean($('#wishInput').value), MAX_TEXT);
     if(!text){ toast('先写一句愿望吧'); $('#wishInput').focus(); return; }
     var name = sliceChars(clean($('#nameInput').value), MAX_NAME) || '匿名的豆友';
-    $('#payWishPreview').textContent = text + '　—— ' + name;
-    showStep(2);
-  }
-
-  async function submitWish(){
-    var text = sliceChars(clean($('#wishInput').value), MAX_TEXT);
-    if(!text){ toast('愿望不能空白'); showStep(1); return; }
-    var name = sliceChars(clean($('#nameInput').value), MAX_NAME) || '匿名的豆友';
     var btn = $('#submitWishBtn');
-    btn.disabled = true; btn.textContent = '上传中…';
+    btn.disabled = true; btn.textContent = '送出中…';
     var now = Date.now();
     var w = normWish({
       id: 'w' + now.toString(36) + Math.random().toString(36).slice(2,6),
-      code: newCode(), name: name, text: text, ts: now, upd: now,
-      pay: payMethod, edits: 0, wxid: '', verify: 'none'
+      code: newCode(), name: name, text: text, ts: now, upd: now, edits: 0
     });
     wishes = mergeWishes(wishes, [w]);
     pending = mergeWishes(pending, [w]);
     saveLocal(); savePending(); render();
     lastWish = w; myCode = w.code; myWish = w; editing = false;
     $('#codeShow').textContent = w.code;
-    drawCard(w); showStep(3); confetti();
+    drawCard(w);
+    $('#wishForm').hidden = true;
+    $('#wishSuccess').hidden = false;
+    confetti();
+    var card = $('.modal-card', modal);
+    if(card && card.scrollTo) card.scrollTo(0,0);
     var ok = await flushPending();
     setCloudState(ok ? 'ok' : 'off');
-    btn.disabled = false; btn.textContent = '我已付款 0.99 元，送出上传 →';
+    btn.disabled = false; btn.textContent = '送出愿望 · 直接上榜';
     $('#wishInput').value = ''; $('#wishCount').textContent = '0';
     $('#nameInput').value = '';
   }
@@ -791,45 +760,20 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     var n = document.createElement('p'); n.className = 'mw-name'; n.textContent = '—— ' + w.name + ' · ' + fmtTime(w.ts);
     card.appendChild(c); card.appendChild(t); card.appendChild(n); box.appendChild(card);
 
-    /* 状态 */
+    /* 次数状态 */
     var st = document.createElement('p'); st.className = 'mw-state';
-    if(w.verify === 'verified') st.textContent = '✅ 微信消费已核验 · 可修改 ' + editsLeft(w) + ' / ' + MAX_EDITS + ' 次';
-    else if(w.verify === 'pending') st.textContent = '⏳ 已提交微信ID「' + (w.wxid||'') + '」，待板主核对收款';
-    else if(w.verify === 'rejected') st.textContent = '❌ 未核对到该微信ID的消费，请确认微信ID后重填';
-    else st.textContent = '🔒 首次修改需验证微信消费：输入你的微信ID';
+    st.textContent = editsLeft(w) > 0 ? ('可修改内文 ' + editsLeft(w) + ' / ' + MAX_EDITS + ' 次（已改 ' + (w.edits||0) + ' 次）') : '修改次数已用完（5/5）';
     box.appendChild(st);
 
     if(!editing){
-      if(w.verify === 'verified'){
-        var be = document.createElement('button'); be.type = 'button'; be.className = 'btn btn-primary btn-block';
-        be.textContent = editsLeft(w) > 0 ? ('修改内文（剩 ' + editsLeft(w) + ' 次）') : '修改次数已用完（5/5）';
-        be.disabled = editsLeft(w) <= 0;
-        be.addEventListener('click', function(){ editing = true; renderMyWish(); });
-        box.appendChild(be);
-      } else if(w.verify === 'pending'){
-        var p2 = document.createElement('p'); p2.className = 'fineprint';
-        p2.textContent = '板主对照微信收款记录核实后，即可解锁修改（最多 5 次）。';
-        box.appendChild(p2);
-      } else {
-        var f = document.createElement('div'); f.className = 'mw-form';
-        var inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 40;
-        inp.placeholder = '你的微信ID（微信号）'; inp.value = w.wxid || '';
-        inp.setAttribute('aria-label', '微信ID');
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-primary btn-block';
-        b.textContent = '验证微信消费';
-        b.addEventListener('click', async function(){
-          var v = sliceChars(clean(inp.value), 40);
-          if(v.length < 2){ toast('请输入你的微信ID'); inp.focus(); return; }
-          b.disabled = true;
-          var ok = await patchWish(w.code, { wxid: v, verify: 'pending' });
-          b.disabled = false;
-          if(ok){ toast('已提交，待板主核对收款'); syncMyWish(); renderMyWish(); }
-        });
-        f.appendChild(inp); f.appendChild(b); box.appendChild(f);
-        var tip = document.createElement('p'); tip.className = 'fineprint';
-        tip.textContent = '板主对照微信收款记录核实后，即可解锁修改（最多 5 次）。';
-        box.appendChild(tip);
-      }
+      var be = document.createElement('button'); be.type = 'button'; be.className = 'btn btn-primary btn-block';
+      be.textContent = editsLeft(w) > 0 ? ('修改内文（剩 ' + editsLeft(w) + ' 次）') : '修改次数已用完（5/5）';
+      be.disabled = editsLeft(w) <= 0;
+      be.addEventListener('click', function(){ editing = true; renderMyWish(); });
+      box.appendChild(be);
+      var tip = document.createElement('p'); tip.className = 'fineprint';
+      tip.textContent = '许愿编号就是你的钥匙：凭编号可回看与修改，最多 5 次。';
+      box.appendChild(tip);
     } else {
       var f2 = document.createElement('div'); f2.className = 'mw-form';
       var ta = document.createElement('textarea'); ta.rows = 3; ta.maxLength = MAX_TEXT; ta.value = w.text;
@@ -856,65 +800,6 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
       cnt.textContent = '本次修改会用掉 1 次机会（共 ' + MAX_EDITS + ' 次）。';
       box.appendChild(cnt);
     }
-  }
-
-  /* ============================================================
-     板主核验
-     ============================================================ */
-  var adminModal = $('#adminModal');
-  function openAdmin(){
-    adminModal.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
-    $('#adminGate').hidden = false; $('#adminPanel').hidden = true;
-    $('#adminCodeInput').value = '';
-  }
-  function closeAdmin(){
-    adminModal.hidden = true;
-    document.documentElement.style.overflow = '';
-  }
-  async function adminLogin(){
-    if($('#adminCodeInput').value.trim() !== ADMIN_CODE){ toast('管理码错误'); return; }
-    $('#adminGate').hidden = true; $('#adminPanel').hidden = false;
-    await renderAdminList();
-  }
-  async function renderAdminList(){
-    var box = $('#adminList'); box.textContent = '载入中…';
-    try{
-      var doc = await fetchCloud();
-      wishes = mergeWishes(SEEDS, doc.wishes, wishes);
-      saveLocal(); render(); setCloudState('ok');
-    }catch(e){ setCloudState('off'); }
-    box.textContent = '';
-    var pend = wishes.filter(function(w){ return w.verify === 'pending'; })
-                     .sort(function(a,b){ return (b.upd||b.ts) - (a.upd||a.ts); });
-    if(!pend.length){
-      var p = document.createElement('p'); p.className = 'mw-state'; p.textContent = '目前没有待核验的微信ID申请。';
-      box.appendChild(p); return;
-    }
-    pend.forEach(function(w){
-      var row = document.createElement('div'); row.className = 'admin-row';
-      var l1 = document.createElement('p'); l1.className = 'who'; l1.textContent = '微信ID：' + w.wxid;
-      var l2 = document.createElement('p'); l2.textContent = '许愿编号 No.' + w.code + ' · ' + w.name + ' · ' + fmtTime(w.ts);
-      var l3 = document.createElement('p'); l3.textContent = '愿望：' + w.text;
-      var acts = document.createElement('div'); acts.className = 'admin-actions';
-      var okB = document.createElement('button'); okB.type = 'button'; okB.className = 'btn btn-primary'; okB.textContent = '已核实收款 ✓';
-      var noB = document.createElement('button'); noB.type = 'button'; noB.className = 'btn btn-ghost'; noB.textContent = '驳回';
-      okB.addEventListener('click', async function(){
-        okB.disabled = true;
-        var ok = await patchWish(w.code, { verify: 'verified' });
-        if(ok){ toast('已核实，已解锁修改'); renderAdminList(); }
-        okB.disabled = false;
-      });
-      noB.addEventListener('click', async function(){
-        noB.disabled = true;
-        var ok = await patchWish(w.code, { verify: 'rejected' });
-        if(ok){ toast('已驳回'); renderAdminList(); }
-        noB.disabled = false;
-      });
-      acts.appendChild(okB); acts.appendChild(noB);
-      row.appendChild(l1); row.appendChild(l2); row.appendChild(l3); row.appendChild(acts);
-      box.appendChild(row);
-    });
   }
 
   /* ============================================================
@@ -1031,13 +916,13 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     cx.fillText('—— ' + w.name, nw/2 - 46, nh/2 - 64);
     cx.restore();
 
-    /* 已投币徽章 + 编号 */
+    /* 上榜徽章 + 编号 */
     cx.textAlign = 'center'; cx.textBaseline = 'middle';
     cx.fillStyle = '#12283B';
     rr(W/2 - 250, 1250, 500, 78, 39); cx.fill();
     cx.fillStyle = '#FFF3D0';
     cx.font = '900 36px "PingFang SC","Microsoft YaHei",sans-serif';
-    cx.fillText('已投币 ¥0.99 · 愿望已上榜', W/2, 1290);
+    cx.fillText('愿望已上榜 · 2026 能成高手', W/2, 1290);
     cx.font = '800 28px "PingFang SC","Microsoft YaHei",sans-serif';
     cx.fillStyle = 'rgba(18,40,59,.7)';
     cx.fillText('许愿编号 No.' + w.code, W/2, 1356);
@@ -1048,7 +933,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     cx.fillText('2026 人人豆 · 能成高手 社群许愿板', W/2, 1480);
     cx.font = '700 33px "PingFang SC","Microsoft YaHei",sans-serif';
     cx.fillStyle = 'rgba(18,40,59,.82)';
-    cx.fillText('投 0.99 元，把愿望写上看板 · 同步到我的抖音作品', W/2, 1548);
+    cx.fillText('写下愿望，把愿望写上看板 · 同步到我的抖音作品', W/2, 1548);
     cx.font = '700 30px "PingFang SC","Microsoft YaHei",sans-serif';
     cx.fillStyle = 'rgba(18,40,59,.62)';
     cx.fillText((location.host || 'tmnfjk6m-max.github.io') + '/wish-board-2026', W/2, 1608);
@@ -1058,7 +943,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     cx.fillRect(0, H - 100, W, 100);
     cx.fillStyle = '#FFF3D0';
     cx.font = '800 34px "PingFang SC","Microsoft YaHei",sans-serif';
-    cx.fillText('投 0.99 元 · 把愿望写上看板', W/2, H - 50);
+    cx.fillText('写下愿望 · 直接上榜', W/2, H - 50);
   }
 
   function downloadCard(){
@@ -1079,7 +964,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
 
   function captionFor(w){
     var url = location.href.split('#')[0];
-    return '我在 2026「人人豆·能成高手」社群许愿板 投下 0.99 元许愿：' + w.text +
+    return '我在 2026「人人豆·能成高手」社群许愿板 写下了愿望：' + w.text +
       '\n许愿看板 👉 ' + url + '\n#2026能成高手 #社群许愿板 #人人豆';
   }
 
@@ -1131,21 +1016,17 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     if(t.closest && t.closest('[data-open-wish]')){ ev.preventDefault(); openModal(); return; }
     if(t.closest && t.closest('[data-close]')){ closeModal(); return; }
     if(t.closest && t.closest('[data-close-my]')){ closeMyModal(); return; }
-    if(t.closest && t.closest('[data-close-admin]')){ closeAdmin(); return; }
   });
   document.addEventListener('keydown', function(ev){
     if(ev.key === 'Escape'){
-      if(!adminModal.hidden) closeAdmin();
-      else if(!myModal.hidden) closeMyModal();
+      if(!myModal.hidden) closeMyModal();
       else if(!modal.hidden) closeModal();
     }
   });
 
-  $all('.pay-tab', modal).forEach(function(tab){
+  $all('.pay-tab').forEach(function(tab){
     tab.addEventListener('click', function(){ setPay(tab.getAttribute('data-pay')); });
   });
-  $('#toPayBtn').addEventListener('click', goStep2);
-  $('#backBtn1').addEventListener('click', function(){ showStep(1); });
   $('#wishInput').addEventListener('input', function(){
     $('#wishCount').textContent = String(Array.from($('#wishInput').value).length);
   });
@@ -1186,10 +1067,6 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     var ok = await copyText(location.href.split('#')[0]);
     toast(ok ? '看板链接已复制' : '复制失败');
   });
-  $('#adminBtn').addEventListener('click', openAdmin);
-  $('#adminLoginBtn').addEventListener('click', adminLogin);
-  $('#adminCodeInput').addEventListener('keydown', function(ev){ if(ev.key === 'Enter') adminLogin(); });
-  $('#adminCloseBtn').addEventListener('click', closeAdmin);
 
   window.addEventListener('hashchange', function(){
     var m = location.hash.match(/wish=(\d{6})/);
@@ -1205,7 +1082,7 @@ footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36p
     render();
     setPay('alipay');
     refreshCloud(false);
-    setInterval(function(){ if(document.visibilityState === 'visible' && modal.hidden && myModal.hidden && adminModal.hidden) refreshCloud(false); }, 45000);
+    setInterval(function(){ if(document.visibilityState === 'visible' && modal.hidden && myModal.hidden) refreshCloud(false); }, 45000);
     var m = location.hash.match(/wish=(\d{6})/);
     if(m){ $('#codeInput').value = m[1]; openMyWish(m[1]); }
   })();
