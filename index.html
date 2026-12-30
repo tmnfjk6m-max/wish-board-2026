@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2026「人人豆·能成高手」社群许愿板</title>
+<meta name="description" content="投 0.99 元，把愿望写上看板。2026 人人豆·能成高手 社群许愿板：支付宝 / 微信扫码投币，上榜后一键生成许愿卡，同步到你的抖音作品。">
+<meta name="theme-color" content="#F5B62E">
+<meta property="og:title" content="2026「人人豆·能成高手」社群许愿板">
+<meta property="og:description" content="投 0.99 元，把愿望写上看板：支付宝 / 微信扫码投币，上榜后一键生成 9:16 许愿卡，同步到我的抖音作品。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="assets/keyvisual.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5B62E' stroke='%2312283B' stroke-width='4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='%23E8502A'/%3E%3Ctext x='32' y='39' text-anchor='middle' font-size='20' font-weight='900' fill='%23FFF3D0'%3E0.99%3C/text%3E%3C/svg%3E">
+<style>
+/* ============================================================
+   2026「人人豆·能成高手」社群许愿板
+   配色与主视觉一致：豆金黄 / 深墨蓝 / 奶白 / 橙红
+   ============================================================ */
+:root{
+  --gold:#F5B62E; --gold-l:#FFD35B; --gold-d:#E79E12;
+  --ink:#12283B; --ink-2:#1C3A52;
+  --cream:#FBF4E2; --paper:#FFF9EC;
+  --orange:#E8502A; --orange-d:#B83A18;
+  --coral:#F26D63; --sky:#8ED1F5; --mint:#A9E5C8; --lav:#BBA6E8; --sun:#FFCB4F; --pink:#F7A8C4;
+  --shadow:0 18px 40px rgba(18,40,59,.22);
+  --font:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --hand:"Kaiti SC","STKaiti","KaiTi","BiauKai","PingFang SC","Microsoft YaHei",serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;font-family:var(--font);color:var(--ink);overflow-x:hidden;
+  background:
+    radial-gradient(1100px 560px at 88% -8%, #FFE27E 0%, rgba(255,226,126,0) 62%),
+    radial-gradient(900px 520px at -12% 34%, #FFCF52 0%, rgba(255,207,82,0) 58%),
+    var(--gold);
+  min-height:100vh;
+}
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;
+  background-image:radial-gradient(rgba(120,70,0,.11) 1px, transparent 1.3px);
+  background-size:16px 16px;mix-blend-mode:multiply;
+}
+.page{position:relative;z-index:1}
+
+/* ---------- 顶栏 ---------- */
+.topbar{
+  max-width:1220px;margin:0 auto;padding:16px clamp(14px,4vw,32px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:900;font-size:15px;letter-spacing:.02em}
+.brand .bean{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE792,#F0A21B 70%);border:2.5px solid var(--ink);box-shadow:2px 2px 0 rgba(18,40,59,.35);display:inline-block}
+.top-link{font-size:13px;font-weight:800;color:var(--ink);text-decoration:none;background:rgba(255,249,236,.75);border:2px solid var(--ink);border-radius:999px;padding:7px 14px;box-shadow:2px 2px 0 rgba(18,40,59,.3)}
+.top-link:active{transform:translate(2px,2px);box-shadow:none}
+
+/* ---------- Hero ---------- */
+.hero{
+  max-width:1220px;margin:0 auto;padding:4px clamp(14px,4vw,32px) clamp(34px,5vw,64px);
+  display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(18px,4vw,54px);align-items:center;
+}
+.year{font-size:clamp(42px,5.6vw,86px);font-weight:900;line-height:1;letter-spacing:.03em;color:transparent;-webkit-text-stroke:3px #FFF7E0;text-shadow:4px 4px 0 rgba(18,40,59,.28);margin:0 0 10px;user-select:none}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:8px 16px;font-weight:900;font-size:clamp(14px,1.7vw,18px);line-height:1.1}
+.chip-brand{background:var(--cream);color:var(--ink);border:3px solid var(--ink);box-shadow:3px 3px 0 rgba(18,40,59,.3)}
+.chip-orange{background:var(--orange);color:#FFF3D0;box-shadow:3px 3px 0 rgba(18,40,59,.3)}
+.hero-title{
+  margin:2px 0 6px;font-size:clamp(60px,8.4vw,128px);font-weight:900;line-height:.98;letter-spacing:.03em;
+  color:var(--ink);text-shadow:7px 7px 0 var(--orange), 13px 13px 0 rgba(18,40,59,.18);
+  transform:rotate(-1.6deg);transform-origin:left center;
+}
+.hero-lead{margin:18px 0 8px;font-size:clamp(21px,2.5vw,32px);font-weight:900;line-height:1.35}
+.hero-lead strong{color:var(--orange);font-size:1.15em}
+.hero-sub{margin:0 0 22px;font-size:clamp(14px,1.5vw,17px);line-height:1.75;color:rgba(18,40,59,.82);max-width:34em}
+.hero-sub em{font-style:normal;font-weight:900;border-bottom:3px solid var(--orange)}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-stat{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;color:var(--ink);background:rgba(255,249,236,.72);border-radius:999px;padding:7px 14px;border:2px dashed rgba(18,40,59,.4)}
+.hero-stat b{font-size:17px;color:var(--orange)}
+.hero-visual{margin:0;position:relative;justify-self:center;width:100%;max-width:480px}
+.hero-visual img{display:block;width:100%;height:auto;border-radius:18px;border:6px solid #FFF9EC;box-shadow:0 26px 60px rgba(18,40,59,.34);transform:rotate(2deg)}
+.hero-visual::before{content:"";position:absolute;z-index:2;top:-12px;left:50%;width:96px;height:28px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,249,236,.75);border:1px dashed rgba(18,40,59,.25);border-radius:3px}
+.hero-visual figcaption{margin-top:14px;text-align:center;font-size:12px;letter-spacing:.14em;color:rgba(18,40,59,.62);font-weight:700}
+
+/* ---------- 按钮 ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;cursor:pointer;border:none;
+  font-family:inherit;font-weight:900;font-size:clamp(16px,1.8vw,19px);border-radius:999px;padding:14px 24px;line-height:1.2;
+  transition:transform .12s ease, box-shadow .12s ease;text-decoration:none;user-select:none;
+}
+.btn:active{transform:translate(2px,2px)}
+.btn-primary{background:var(--orange);color:#FFF6DF;box-shadow:0 6px 0 var(--orange-d),0 14px 26px rgba(18,40,59,.28)}
+.btn-primary:active{box-shadow:0 3px 0 var(--orange-d)}
+.btn-ghost{background:rgba(255,249,236,.7);color:var(--ink);border:3px solid var(--ink);box-shadow:0 5px 0 rgba(18,40,59,.32)}
+.btn-ghost:active{box-shadow:0 2px 0 rgba(18,40,59,.32)}
+.btn-ink{background:var(--ink);color:#FFF3D0;box-shadow:0 5px 0 rgba(18,40,59,.45)}
+.btn-small{font-size:14px;padding:9px 16px}
+.btn-block{width:100%;margin-top:12px}
+.btn-link{background:transparent;color:var(--ink);text-decoration:underline;font-size:14px;padding:8px 6px;border-radius:8px;box-shadow:none;border:none;cursor:pointer;font-weight:800}
+.btn[disabled]{opacity:.55;cursor:not-allowed;transform:none}
+
+/* ---------- 许愿看板 ---------- */
+.board-wrap{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,32px) clamp(40px,5vw,60px)}
+.board-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.kicker{margin:0 0 4px;font-size:12px;font-weight:900;letter-spacing:.24em;color:#7A4A00}
+h2{margin:0;font-size:clamp(30px,4vw,50px);font-weight:900;letter-spacing:.02em}
+.board-tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cloud-state{font-size:12px;font-weight:800;padding:6px 11px;border-radius:999px;background:rgba(18,40,59,.14);color:var(--ink)}
+.cloud-state.ok{background:#1E7A4C;color:#EAFBF1}
+.cloud-state.off{background:#8A3B1E;color:#FFEADF}
+.board{
+  position:relative;background:var(--cream);border:clamp(9px,1.4vw,15px) solid var(--ink);border-radius:clamp(18px,2.4vw,28px);
+  padding:clamp(30px,4vw,48px) clamp(10px,2.6vw,28px) clamp(24px,3.4vw,36px);
+  box-shadow:0 20px 0 rgba(18,40,59,.22), 0 32px 60px rgba(18,40,59,.26);min-height:320px;
+}
+.board::before{content:"";position:absolute;inset:8px;border:2px dashed rgba(18,40,59,.16);border-radius:12px;pointer-events:none}
+.board-slot{position:absolute;top:calc(-1 * clamp(16px,2.2vw,24px));left:50%;transform:translateX(-50%);width:clamp(110px,13vw,160px);height:clamp(30px,4vw,46px);border-radius:50%;
+  background:repeating-radial-gradient(ellipse at center,var(--orange) 0 6px,#F58A5C 7px 12px);box-shadow:0 4px 0 rgba(18,40,59,.25)}
+.board-slot::after{content:"";position:absolute;left:50%;top:50%;width:46%;height:34%;transform:translate(-50%,-50%);border-radius:50%;background:#0C1B29}
+.notes{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(14px,2vw,24px);padding-top:6px}
+.note{
+  position:relative;width:clamp(142px,17.5vw,206px);min-height:clamp(128px,15vw,168px);
+  padding:20px 15px 14px;border-radius:5px;background:var(--c,#FFCB4F);
+  box-shadow:4px 8px 0 rgba(18,40,59,.16),0 12px 22px rgba(18,40,59,.14);
+  transform:rotate(var(--rot,-2deg));display:flex;flex-direction:column;justify-content:center;
+  animation:pop .35s ease both;
+}
+@keyframes pop{from{opacity:0;transform:rotate(var(--rot,-2deg)) scale(.86)}to{opacity:1;transform:rotate(var(--rot,-2deg)) scale(1)}}
+.note::before{content:"";position:absolute;top:-8px;left:50%;width:46%;max-width:64px;height:16px;transform:translateX(-50%) rotate(-3deg);background:rgba(255,255,255,.55);border:1px dashed rgba(18,40,59,.18)}
+.note-text{margin:0;font-family:var(--hand);font-weight:700;font-size:clamp(22px,2.15vw,29px);line-height:1.22;color:#152435;word-break:break-word}
+.note-name{margin:9px 0 0;font-size:12.5px;font-weight:800;text-align:right;color:rgba(18,40,59,.72)}
+.note-badge{margin-top:4px;font-size:10px;font-weight:700;color:rgba(18,40,59,.55);letter-spacing:.03em}
+.notes-empty{text-align:center;color:rgba(18,40,59,.6);font-size:15px;padding:40px 0;margin:0}
+.board-foot{margin:14px 2px 0;font-size:13px;font-weight:700;color:rgba(18,40,59,.72);display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.board-foot b{color:var(--orange)}
+
+/* ---------- 三步说明 ---------- */
+.steps{max-width:1220px;margin:0 auto;padding:0 clamp(14px,4vw,32px) clamp(44px,6vw,70px)}
+.steps h2{margin-bottom:18px}
+.step-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+.step-card{background:var(--paper);border:3px solid var(--ink);border-radius:18px;padding:20px 18px;box-shadow:6px 7px 0 rgba(18,40,59,.22);position:relative}
+.step-num{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#FFF3D0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:21px;border:3px solid var(--ink);box-shadow:2px 2px 0 rgba(18,40,59,.3);margin-bottom:10px}
+.step-card h3{margin:0 0 6px;font-size:clamp(18px,2vw,22px);font-weight:900}
+.step-card p{margin:0;font-size:14px;line-height:1.7;color:rgba(18,40,59,.8)}
+
+/* ---------- 页脚 ---------- */
+footer{background:var(--ink);color:#FFF3D0;padding:30px clamp(14px,4vw,32px) 36px;margin-top:10px}
+.foot-in{max-width:1220px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot-brand{font-weight:900;font-size:16px;letter-spacing:.03em}
+.foot-note{margin:8px 0 0;font-size:12px;line-height:1.8;color:rgba(255,243,208,.72);max-width:60em}
+.foot-links{display:flex;gap:8px;flex-wrap:wrap}
+.foot-links a,.foot-links button{font-size:12px;color:#FFF3D0;background:rgba(255,255,255,.1);border:1px solid rgba(255,243,208,.35);border-radius:999px;padding:6px 12px;text-decoration:none;cursor:pointer;font-family:inherit}
+.foot-links a:hover,.foot-links button:hover{background:rgba(255,255,255,.2)}
+
+/* ---------- 弹窗 ---------- */
+.modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:12px}
+.modal-backdrop{position:absolute;inset:0;background:rgba(8,19,31,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.modal-card{position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;background:var(--cream);border:5px solid var(--ink);border-radius:24px;padding:22px 20px 18px;box-shadow:0 30px 80px rgba(0,0,0,.5);animation:modalIn .22s ease both}
+@keyframes modalIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.modal-x{position:absolute;right:12px;top:10px;width:38px;height:38px;border-radius:50%;border:3px solid var(--ink);background:var(--paper);font-size:17px;font-weight:900;cursor:pointer;line-height:1;color:var(--ink)}
+.stepper{list-style:none;display:flex;gap:6px;padding:0;margin:0 0 14px;font-size:13px;font-weight:800;color:rgba(18,40,59,.42);flex-wrap:wrap}
+.stepper li{padding:5px 10px;border-radius:999px;background:rgba(18,40,59,.08)}
+.stepper li.on{background:var(--orange);color:#FFF3D0}
+.step h3{margin:4px 0 10px;font-size:21px;font-weight:900}
+.pay-tabs{display:flex;gap:8px;margin:2px 0 12px}
+.pay-tab{flex:1;padding:12px 8px;border-radius:12px;border:3px solid var(--ink);background:#fff;font-family:inherit;font-weight:900;font-size:16px;cursor:pointer;color:var(--ink)}
+.pay-tab.is-active{background:var(--ink);color:#FFF3D0}
+.pay-tab[data-pay="alipay"].is-active{background:#1677FF;border-color:#1677FF;color:#fff}
+.pay-tab[data-pay="wechat"].is-active{background:#07A64B;border-color:#07A64B;color:#fff}
+.qr-box{position:relative;display:flex;justify-content:center;background:#fff;border:3px solid rgba(18,40,59,.16);border-radius:16px;padding:10px;margin:0 auto 10px;max-width:300px}
+.qr-box img{display:block;width:100%;max-width:280px;height:auto;border-radius:8px}
+.amount{position:absolute;right:-10px;top:-14px;background:var(--orange);color:#fff;font-weight:900;font-size:20px;padding:5px 13px;border-radius:999px;border:3px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.22)}
+.pay-hint{margin:2px 0 4px;font-size:15px;font-weight:800;text-align:center}
+.pay-tip{margin:0 0 8px;font-size:12.5px;line-height:1.6;text-align:center;color:rgba(18,40,59,.66)}
+.fineprint{margin:10px 0 0;font-size:11.5px;line-height:1.65;color:rgba(18,40,59,.55)}
+.field{display:block;margin:10px 0}
+.field span{display:block;font-weight:900;font-size:14px;margin-bottom:5px}
+.field input,.field textarea{width:100%;font-family:inherit;font-size:17px;padding:11px 13px;border-radius:12px;border:3px solid var(--ink);background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus{box-shadow:0 0 0 4px rgba(232,80,42,.25)}
+.field textarea{resize:none;line-height:1.5}
+.counter{text-align:right;font-size:12px;font-weight:700;color:rgba(18,40,59,.55);margin-top:-4px}
+.quick{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 2px}
+.quick button{border:2px solid var(--ink);background:#fff;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;color:var(--ink)}
+.quick button:hover{background:var(--sun)}
+.step3 h3{margin-top:6px}
+.step3 .lead{margin:0 0 8px;font-size:14px;line-height:1.7;color:rgba(18,40,59,.8)}
+#cardCanvas{display:block;width:min(290px,66vw);height:auto;margin:8px auto 4px;border-radius:14px;border:4px solid var(--ink);box-shadow:8px 10px 0 rgba(18,40,59,.25)}
+.step3-actions{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.step3-actions .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.step3-actions .btn{flex:1;min-width:150px}
+.confetti{position:absolute;top:-24px;width:10px;height:15px;border-radius:2px;z-index:5;animation:fall 2.6s linear forwards}
+@keyframes fall{to{transform:translate(var(--dx,0),108vh) rotate(720deg);opacity:.15}}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,20px);background:var(--ink);color:#FFF3D0;font-size:14px;font-weight:800;padding:11px 20px;border-radius:999px;opacity:0;pointer-events:none;transition:all .25s;z-index:200;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;padding-top:0}
+  .hero-visual{order:-1;max-width:330px}
+  .hero-visual figcaption{display:none}
+  .hero-title{text-shadow:5px 5px 0 var(--orange), 9px 9px 0 rgba(18,40,59,.18)}
+  .step-grid{grid-template-columns:1fr}
+  .board-head{align-items:flex-start}
+}
+@media (max-width:520px){
+  .note{width:calc(50% - 12px);min-height:118px;padding:16px 12px 12px}
+  .note-text{font-size:21px}
+  .modal{padding:6px}
+  .modal-card{padding:18px 14px 14px;max-height:94vh}
+  .qr-box{max-width:250px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ===== 顶栏 ===== -->
+  <header class="topbar">
+    <div class="brand"><span class="bean" aria-hidden="true"></span>2026 人人豆 · 能成高手</div>
+    <a class="top-link" href="#board">看许愿看板 ↓</a>
+  </header>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-copy">
+      <div class="year" aria-hidden="true">2026</div>
+      <div class="chips">
+        <span class="chip chip-brand">🌱 人人豆</span>
+        <span class="chip chip-orange">社群许愿板</span>
+      </div>
+      <h1 class="hero-title">能成高手</h1>
+      <p class="hero-lead">投 <strong>0.99</strong> 元，把愿望写上看板</p>
+      <p class="hero-sub">支付宝 / 微信扫码投币，上榜后一键生成 9:16 许愿卡，<em>同步到我的抖音作品</em>。</p>
+      <div class="hero-cta">
+        <button type="button" class="btn btn-primary" data-open-wish>🪙 投 0.99 元 · 我要许愿</button>
+        <a class="btn btn-ghost" href="#board">先看看看板</a>
+      </div>
+      <div class="hero-stat">已有 <b data-stat>0</b> 个愿望上榜</div>
+    </div>
+    <figure class="hero-visual">
+      <img src="assets/keyvisual.jpg" width="1200" height="1599" alt="2026 人人豆 能成高手 社群许愿板 主视觉：豆金黄底、深墨蓝大字、许愿看板与 0.99 豆形代币">
+      <figcaption>2026 人人豆 · 能成高手 社群许愿板</figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== 许愿看板 ===== -->
+  <section class="board-wrap" id="board">
+    <div class="board-head">
+      <div>
+        <p class="kicker">WISH BOARD</p>
+        <h2>许愿看板</h2>
+      </div>
+      <div class="board-tools">
+        <span class="cloud-state" id="cloudState" aria-live="polite">连接共享看板中…</span>
+        <button type="button" class="btn btn-ghost btn-small" id="refreshBtn">↻ 刷新看板</button>
+        <button type="button" class="btn btn-ink btn-small" data-open-wish>我也要许愿</button>
+      </div>
+    </div>
+    <div class="board">
+      <div class="board-slot" aria-hidden="true"></div>
+      <div class="notes" id="notes" aria-live="polite"></div>
+    </div>
+    <p class="board-foot"><span>看板公开展示 · 已有 <b data-stat>0</b> 个愿望上榜 · 最新在前</span></p>
+  </section>
+
+  <!-- ===== 三步说明 ===== -->
+  <section class="steps">
+    <h2>怎么许愿？</h2>
+    <div class="step-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>扫码投币 0.99 元</h3>
+        <p>支付宝或微信都可以，扫一扫付款 <b>0.99 元</b>；手机用户可长按或截图保存二维码，再到 App「扫一扫」相册识别。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>写下一句愿望</h3>
+        <p>填个称呼，写一句 40 字以内的愿望。比如「我要变强」「心想事成」「上岸成功」。</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>上榜 + 许愿卡</h3>
+        <p>愿望马上贴上许愿看板；一键保存 9:16 许愿卡和抖音文案，发到你的抖音作品，让更多人一起许愿。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 页脚 ===== -->
+  <footer>
+    <div class="foot-in">
+      <div>
+        <div class="foot-brand">2026 人人豆 · 能成高手 · 社群许愿板</div>
+        <p class="foot-note">本页为静态网页：扫码付款后自助确认上榜（不即时对账）；许愿内容公开展示，请勿写入个人隐私。看板数据保存在公开云端文本库（textdb.online），载入失败时仅存本机。</p>
+      </div>
+      <div class="foot-links">
+        <button type="button" id="copyLinkBtn">复制看板链接</button>
+        <a href="https://gitee.com/tmnfjk6m/wish-board-2026" target="_blank" rel="noopener">Gitee 仓库</a>
+        <a href="https://github.com/tmnfjk6m-max/wish-board-2026" target="_blank" rel="noopener">GitHub 仓库</a>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<!-- ===== 许愿弹窗 ===== -->
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button type="button" class="modal-x" data-close aria-label="关闭">✕</button>
+    <ol class="stepper" id="stepper">
+      <li data-step="1" class="on">1 投币</li>
+      <li data-step="2">2 写愿望</li>
+      <li data-step="3">3 上榜</li>
+    </ol>
+
+    <!-- 第 1 步：投币 -->
+    <section class="step step1" data-panel="1">
+      <h3 id="modalTitle">第 1 步 · 扫码投币 0.99 元</h3>
+      <div class="pay-tabs" role="tablist" aria-label="选择付款方式">
+        <button type="button" class="pay-tab is-active" data-pay="alipay" role="tab" aria-selected="true">支付宝</button>
+        <button type="button" class="pay-tab" data-pay="wechat" role="tab" aria-selected="false">微信支付</button>
+      </div>
+      <div class="qr-box">
+        <img id="qrImg" src="assets/qr-alipay.jpg" alt="支付宝收款二维码" width="720" height="748">
+        <span class="amount">¥0.99</span>
+      </div>
+      <p class="pay-hint" id="payHint">打开支付宝 → 扫一扫 → 付款 0.99 元</p>
+      <p class="pay-tip">手机用户：长按或截图保存二维码，再到 App「扫一扫」相册识别</p>
+      <button type="button" class="btn btn-primary btn-block" id="paidBtn">我已付款 0.99 元，下一步 →</button>
+      <p class="fineprint">本站为静态网页，付款后自助确认上榜（不自动对账）；付款备注可写你的许愿称呼。</p>
+    </section>
+
+    <!-- 第 2 步：写愿望 -->
+    <section class="step step2" data-panel="2" hidden>
+      <h3>第 2 步 · 写下你的愿望</h3>
+      <label class="field">
+        <span>许愿称呼（最多 12 字）</span>
+        <input id="nameInput" type="text" maxlength="12" autocomplete="off" placeholder="例如：豆豆 / 阿强">
+      </label>
+      <label class="field">
+        <span>你的愿望（最多 40 字）</span>
+        <textarea id="wishInput" maxlength="40" rows="3" placeholder="例如：我要变强"></textarea>
+      </label>
+      <div class="counter"><span id="wishCount">0</span>/40</div>
+      <div class="quick" aria-label="快捷愿望">
+        <button type="button">我要变强</button>
+        <button type="button">心想事成</button>
+        <button type="button">上岸成功</button>
+        <button type="button">暴富</button>
+        <button type="button">健康平安</button>
+        <button type="button">能成高手</button>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" id="submitWishBtn">投币完成，写上看板 🪙</button>
+      <button type="button" class="btn btn-link" id="backBtn1">← 返回付款</button>
+    </section>
+
+    <!-- 第 3 步：上榜 -->
+    <section class="step step3" data-panel="3" hidden>
+      <h3>🎉 你的愿望已上榜！</h3>
+      <p class="lead">保存这张 9:16 许愿卡，发到你的抖音作品，让更多人一起许愿。</p>
+      <canvas id="cardCanvas" width="1080" height="1920" aria-label="你的许愿卡"></canvas>
+      <div class="step3-actions">
+        <div class="row">
+          <button type="button" class="btn btn-primary" id="downloadCardBtn">保存许愿卡 PNG</button>
+          <button type="button" class="btn btn-ghost" id="copyCaptionBtn">复制抖音文案</button>
+        </div>
+        <button type="button" class="btn btn-link" id="doneBtn">回到看板</button>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <p style="text-align:center;font-weight:700;padding:20px">本页的许愿看板与扫码投币需要开启 JavaScript 才能使用。</p>
+</noscript>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ============================================================
+     配置：共享看板储存在 textdb.online（公开文本库，免登录）
+     ============================================================ */
+  var CLOUD_KEY = 'xuyuanban2026-f5cd2fb7ba146e6433';
+  var CLOUD_BASE = 'https://textdb.online/';
+  var CLOUD_URL = CLOUD_BASE + CLOUD_KEY;
+  var LS_WISHES = 'wishboard2026.wishes.v1';
+  var LS_PENDING = 'wishboard2026.pending.v1';
+  var MAX_WISHES = 200;
+  var MAX_TEXT = 40, MAX_NAME = 12;
+  var PALETTE = ['#F26D63','#8ED1F5','#A9E5C8','#BBA6E8','#FFCB4F','#F7A8C4','#FF9F6B'];
+  var SEEDS = [
+    {id:'seed-1', name:'人人豆', text:'我要变强', ts:1798604600000, pay:'alipay', seed:1},
+    {id:'seed-2', name:'豆友',   text:'心想事成', ts:1798604601000, pay:'wechat', seed:1},
+    {id:'seed-3', name:'豆友',   text:'上岸成功', ts:1798604602000, pay:'alipay', seed:1}
+  ];
+  var QR = {
+    alipay:{src:'assets/qr-alipay.jpg', alt:'支付宝收款二维码', hint:'打开支付宝 → 扫一扫 → 付款 0.99 元'},
+    wechat:{src:'assets/qr-wechat.jpg', alt:'微信收款二维码',   hint:'打开微信 → 扫一扫 → 付款 0.99 元'}
+  };
+
+  function $(s, root){ return (root||document).querySelector(s); }
+  function $all(s, root){ return Array.prototype.slice.call((root||document).querySelectorAll(s)); }
+
+  /* ============================================================
+     数据层
+     ============================================================ */
+  var wishes = [];
+  var pending = [];
+  var cloudMode = 'loading'; // loading | ok | off
+  var payMethod = 'alipay';
+  var lastWish = null;
+
+  function hash(s){ var h=5381,i; for(i=0;i<s.length;i++){ h=((h<<5)+h) ^ s.charCodeAt(i); } return Math.abs(h); }
+  function clean(s){ return String(s==null?'':s).replace(/[\u0000-\u001F\u007F]/g,'').trim(); }
+  function sliceChars(s, n){ var a=Array.from(s); return a.length>n ? a.slice(0,n).join('') : s; }
+
+  function normWish(w){
+    if(!w || typeof w !== 'object') return null;
+    var text = sliceChars(clean(w.text), MAX_TEXT);
+    if(!text) return null;
+    var name = sliceChars(clean(w.name), MAX_NAME) || '匿名的豆友';
+    var ts = isFinite(+w.ts) ? +w.ts : Date.now();
+    var id = clean(w.id) || ('w' + ts.toString(36) + Math.random().toString(36).slice(2,6));
+    return { id:id, name:name, text:text, ts:ts, pay:(w.pay === 'wechat' ? 'wechat' : 'alipay'), seed:(w.seed ? 1 : 0) };
+  }
+  function mergeWishes(){
+    var map = new Map(), i, list;
+    for(i=0;i<arguments.length;i++){
+      list = arguments[i] || [];
+      for(var j=0;j<list.length;j++){ var n = normWish(list[j]); if(n) map.set(n.id, n); }
+    }
+    return Array.from(map.values());
+  }
+  function readLS(key, fallback){ try{ var v=JSON.parse(localStorage.getItem(key)||'null'); return v==null?fallback:v; }catch(e){ return fallback; } }
+  function writeLS(key, val){ try{ localStorage.setItem(key, JSON.stringify(val)); }catch(e){} }
+
+  function saveLocal(){ writeLS(LS_WISHES, wishes); }
+  function savePending(){ writeLS(LS_PENDING, pending); }
+
+  function setCloudState(mode){
+    cloudMode = mode;
+    var el = $('#cloudState');
+    if(!el) return;
+    el.classList.remove('ok','off');
+    if(mode === 'ok'){ el.classList.add('ok'); el.textContent = '● 已连接共享看板'; }
+    else if(mode === 'off'){ el.classList.add('off'); el.textContent = '○ 云端暂不可用 · 本机模式'; }
+    else { el.textContent = '连接共享看板中…'; }
+  }
+
+  async function fetchCloud(){
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 9000);
+    try{
+      var r = await fetch(CLOUD_URL + '?t=' + Date.now(), {cache:'no-store', signal:ctl.signal});
+      if(!r.ok) throw new Error('http ' + r.status);
+      var txt = (await r.text()).trim();
+      if(!txt) return {v:1, wishes:[]};
+      var doc = JSON.parse(txt);
+      if(!doc || !Array.isArray(doc.wishes)) return {v:1, wishes:[]};
+      return doc;
+    } finally { clearTimeout(timer); }
+  }
+  async function putCloud(doc){
+    var body = new URLSearchParams();
+    body.set('key', CLOUD_KEY);
+    body.set('value', JSON.stringify(doc));
+    var ctl = new AbortController();
+    var timer = setTimeout(function(){ ctl.abort(); }, 15000);
+    try{
+      var r = await fetch(CLOUD_BASE + 'update', {
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},
+        body:body,
+        signal:ctl.signal
+      });
+      if(!r.ok) throw new Error('http ' + r.status);
+      var j = await r.json().catch(function(){ return null; });
+      if(j && j.status === 0) throw new Error('update rejected');
+    } finally { clearTimeout(timer); }
+  }
+
+  async function flushPending(){
+    pending = mergeWishes(pending || []);
+    if(!pending.length) return true;
+    try{
+      var doc = await fetchCloud();
+      var ids = new Set(doc.wishes.map(function(w){ return w.id; }));
+      pending.forEach(function(w){ if(!ids.has(w.id)) doc.wishes.push(w); });
+      doc.wishes = doc.wishes.slice(-MAX_WISHES);
+      doc.v = 1; doc.updated = new Date().toISOString();
+      await putCloud(doc);
+      pending = []; savePending();
+      return true;
+    }catch(e){ return false; }
+  }
+
+  async function refreshCloud(isManual){
+    if(isManual || cloudMode === 'loading') setCloudState('loading');
+    try{
+      var doc = await fetchCloud();
+      wishes = mergeWishes(SEEDS, doc.wishes, wishes);
+      saveLocal(); render();
+      var ok = await flushPending();
+      setCloudState(ok ? 'ok' : 'off');
+      if(isManual) toast('看板已刷新');
+    }catch(e){
+      setCloudState('off');
+      if(isManual) toast('云端暂时连不上，先显示本机记录');
+    }
+  }
+
+  /* ============================================================
+     渲染
+     ============================================================ */
+  var lastRenderSig = '';
+  function render(){
+    var sorted = wishes.slice().sort(function(a,b){ return b.ts - a.ts; });
+    $all('[data-stat]').forEach(function(e){ e.textContent = sorted.length; });
+    var sig = sorted.map(function(w){ return w.id + '|' + w.ts + '|' + w.text; }).join('\n');
+    if(sig === lastRenderSig) return;
+    lastRenderSig = sig;
+    var box = $('#notes');
+    box.textContent = '';
+    if(!sorted.length){
+      var p = document.createElement('p');
+      p.className = 'notes-empty';
+      p.textContent = '许愿看板还是空的，来贴第一张愿望便利贴吧！';
+      box.appendChild(p);
+    }
+    sorted.forEach(function(w){
+      var h = hash(w.id + w.text);
+      var el = document.createElement('article');
+      el.className = 'note';
+      el.style.setProperty('--c', PALETTE[h % PALETTE.length]);
+      el.style.setProperty('--rot', ((h % 7) - 3) + 'deg');
+      var t = document.createElement('p'); t.className = 'note-text'; t.textContent = w.text;
+      var n = document.createElement('p'); n.className = 'note-name'; n.textContent = '—— ' + w.name;
+      var b = document.createElement('span'); b.className = 'note-badge'; b.textContent = '已投币 ¥0.99';
+      el.appendChild(t); el.appendChild(n); el.appendChild(b);
+      box.appendChild(el);
+    });
+  }
+
+  /* ============================================================
+     弹窗流程
+     ============================================================ */
+  var modal = $('#modal');
+
+  function openModal(){
+    modal.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    showStep(1);
+  }
+  function closeModal(){
+    modal.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  function showStep(n){
+    $all('.step', modal).forEach(function(sec){ sec.hidden = (sec.getAttribute('data-panel') !== String(n)); });
+    $all('#stepper li').forEach(function(li){
+      var s = +li.getAttribute('data-step');
+      li.classList.toggle('on', s === n);
+    });
+    var card = $('.modal-card', modal);
+    if(card && card.scrollTo) card.scrollTo(0,0);
+  }
+
+  function setPay(method){
+    payMethod = (method === 'wechat') ? 'wechat' : 'alipay';
+    $all('.pay-tab', modal).forEach(function(tab){
+      var on = tab.getAttribute('data-pay') === payMethod;
+      tab.classList.toggle('is-active', on);
+      tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var info = QR[payMethod];
+    var img = $('#qrImg');
+    img.src = info.src; img.alt = info.alt;
+    $('#payHint').textContent = info.hint;
+  }
+
+  async function submitWish(){
+    var text = sliceChars(clean($('#wishInput').value), MAX_TEXT);
+    if(!text){ toast('先写一句愿望吧'); $('#wishInput').focus(); return; }
+    var name = sliceChars(clean($('#nameInput').value), MAX_NAME) || '匿名的豆友';
+    var btn = $('#submitWishBtn');
+    btn.disabled = true; btn.textContent = '上榜中…';
+    var w = normWish({
+      id: 'w' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+      name: name, text: text, ts: Date.now(), pay: payMethod
+    });
+    wishes = mergeWishes(wishes, [w]);
+    pending = mergeWishes(pending, [w]);
+    saveLocal(); savePending(); render();
+    lastWish = w;
+    drawCard(w);
+    showStep(3);
+    confetti();
+    var ok = await flushPending();
+    setCloudState(ok ? 'ok' : 'off');
+    btn.disabled = false; btn.textContent = '投币完成，写上看板 🪙';
+    $('#wishInput').value = ''; $('#wishCount').textContent = '0';
+  }
+
+  /* ============================================================
+     许愿卡（Canvas 1080×1920）
+     ============================================================ */
+  var cardCanvas = $('#cardCanvas');
+  var cx = cardCanvas.getContext('2d');
+
+  function rr(x, y, w, h, r){
+    cx.beginPath();
+    cx.moveTo(x + r, y);
+    cx.arcTo(x + w, y, x + w, y + h, r);
+    cx.arcTo(x + w, y + h, x, y + h, r);
+    cx.arcTo(x, y + h, x, y, r);
+    cx.arcTo(x, y, x + w, y, r);
+    cx.closePath();
+  }
+
+  function wrapLines(text, maxW){
+    var chars = Array.from(text), lines = [], cur = '';
+    for(var i=0;i<chars.length;i++){
+      var t = cur + chars[i];
+      if(cx.measureText(t).width > maxW && cur){ lines.push(cur); cur = chars[i]; }
+      else cur = t;
+    }
+    if(cur) lines.push(cur);
+    return lines;
+  }
+
+  function drawCard(w){
+    var W = 1080, H = 1920;
+    cx.setTransform(1,0,0,1,0,0);
+    cx.clearRect(0,0,W,H);
+
+    /* 背景：豆金黄 + 纸纹点 */
+    cx.fillStyle = '#F5B62E';
+    cx.fillRect(0,0,W,H);
+    cx.fillStyle = 'rgba(120,70,0,.08)';
+    for(var yy=46; yy<H; yy+=56){
+      for(var xx=((yy/56)%2 ? 48 : 20); xx<W; xx+=56){
+        cx.beginPath(); cx.arc(xx, yy, 3.4, 0, Math.PI*2); cx.fill();
+      }
+    }
+
+    /* 左上：2026 描边数字 */
+    cx.save();
+    cx.font = '900 168px "Arial Black","PingFang SC","Microsoft YaHei",sans-serif';
+    cx.lineWidth = 10; cx.strokeStyle = '#FFF3D0'; cx.lineJoin = 'round';
+    cx.strokeText('2026', 52, 196);
+    cx.restore();
+
+    /* 右上：人人豆 圆角标签 */
+    cx.fillStyle = 'rgba(18,40,59,.28)';
+    rr(772, 84, 262, 108, 54); cx.fill();
+    cx.fillStyle = '#FFF3D0';
+    rr(766, 76, 262, 108, 54); cx.fill();
+    cx.fillStyle = '#12283B';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.font = '900 60px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillText('人人豆', 897, 132);
+
+    /* 橙红短签：社群许愿板 */
+    cx.fillStyle = '#E8502A';
+    rr(120, 262, 330, 76, 38); cx.fill();
+    cx.fillStyle = '#FFF3D0';
+    cx.font = '900 42px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillText('社群许愿板', 285, 302);
+
+    /* 巨型主标题：能成高手 */
+    cx.textAlign = 'left'; cx.textBaseline = 'alphabetic';
+    cx.font = '900 214px "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif';
+    cx.fillStyle = '#E8502A';
+    cx.fillText('能成高手', 100, 520);
+    cx.fillStyle = '#12283B';
+    cx.fillText('能成高手', 86, 506);
+
+    /* 中央：愿望便利贴 */
+    var nw = 850, nh = 640, ncy = 900;
+    var color = PALETTE[hash(w.id + w.text) % PALETTE.length];
+    cx.save();
+    cx.translate(W/2, ncy);
+    cx.rotate(-0.028);
+    cx.fillStyle = 'rgba(18,40,59,.28)';
+    rr(-nw/2 + 16, -nh/2 + 20, nw, nh, 22); cx.fill();
+    cx.fillStyle = color;
+    rr(-nw/2, -nh/2, nw, nh, 22); cx.fill();
+    cx.fillStyle = 'rgba(255,255,255,.55)';
+    cx.fillRect(-92, -nh/2 - 24, 184, 48);
+
+    /* 愿望文字：自适应字号 + 换行 */
+    var text = w.text;
+    var maxTextW = nw - 140, maxTextH = nh - 210;
+    var size = Array.from(text).length <= 5 ? 150 : (Array.from(text).length <= 10 ? 118 : (Array.from(text).length <= 18 ? 92 : 70));
+    var lines;
+    for(;;){
+      cx.font = '900 ' + size + 'px "Kaiti SC","STKaiti","KaiTi","BiauKai","PingFang SC","Microsoft YaHei",serif';
+      lines = wrapLines(text, maxTextW);
+      if(lines.length * size * 1.2 <= maxTextH || size <= 46) break;
+      size -= 6;
+    }
+    var lineH = size * 1.2;
+    var textTop = -(lines.length * lineH) / 2 - 20;
+    cx.fillStyle = '#152435';
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    lines.forEach(function(ln, i){
+      cx.fillText(ln, 0, textTop + lineH * (i + 0.5));
+    });
+
+    /* 署名 */
+    cx.font = '800 44px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillStyle = 'rgba(18,40,59,.78)';
+    cx.textAlign = 'right';
+    cx.fillText('—— ' + w.name, nw/2 - 46, nh/2 - 64);
+    cx.restore();
+
+    /* 已投币徽章 */
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillStyle = '#12283B';
+    rr(W/2 - 250, 1278, 500, 80, 40); cx.fill();
+    cx.fillStyle = '#FFF3D0';
+    cx.font = '900 36px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillText('已投币 ¥0.99 · 愿望已上榜', W/2, 1320);
+
+    /* 底部文案 */
+    cx.fillStyle = '#12283B';
+    cx.font = '900 50px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillText('2026 人人豆 · 能成高手 社群许愿板', W/2, 1480);
+    cx.font = '700 33px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillStyle = 'rgba(18,40,59,.82)';
+    cx.fillText('投 0.99 元，把愿望写上看板 · 同步到我的抖音作品', W/2, 1550);
+    cx.font = '700 30px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillStyle = 'rgba(18,40,59,.62)';
+    cx.fillText((location.host || 'tmnfjk6m-max.github.io') + '/wish-board-2026', W/2, 1612);
+
+    /* 底栏 */
+    cx.fillStyle = '#12283B';
+    cx.fillRect(0, H - 100, W, 100);
+    cx.fillStyle = '#FFF3D0';
+    cx.font = '800 34px "PingFang SC","Microsoft YaHei",sans-serif';
+    cx.fillText('投 0.99 元 · 把愿望写上看板', W/2, H - 50);
+  }
+
+  function downloadCard(){
+    if(!lastWish) return;
+    var fname = '2026能成高手_许愿卡_' + lastWish.name + '.png';
+    try{
+      cardCanvas.toBlob(function(blob){
+        if(!blob){ toast('保存失败，请长按图片保存'); return; }
+        var u = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = u; a.download = fname;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 4000);
+        toast('许愿卡已保存');
+      }, 'image/png');
+    }catch(e){ toast('保存失败，请长按图片保存'); }
+  }
+
+  function captionFor(w){
+    var url = location.href.split('#')[0];
+    return '我在 2026「人人豆·能成高手」社群许愿板 投下 0.99 元许愿：' + w.text +
+      '\n许愿看板 👉 ' + url + '\n#2026能成高手 #社群许愿板 #人人豆';
+  }
+
+  async function copyText(t){
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){ await navigator.clipboard.writeText(t); return true; }
+    }catch(e){}
+    try{
+      var ta = document.createElement('textarea');
+      ta.value = t; ta.style.position = 'fixed'; ta.style.top = '-1000px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      ta.remove(); return ok;
+    }catch(e){ return false; }
+  }
+
+  /* ============================================================
+     小动效：彩纸 + 提示
+     ============================================================ */
+  var toastTimer = null;
+  function toast(msg){
+    var el = $('#toast');
+    el.textContent = msg; el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ el.classList.remove('show'); }, 2200);
+  }
+
+  function confetti(){
+    var wrap = $('.modal-card', modal);
+    if(!wrap) return;
+    var colors = PALETTE.concat(['#E8502A','#12283B']);
+    for(var i=0;i<34;i++){
+      var s = document.createElement('i');
+      s.className = 'confetti';
+      s.style.left = (6 + Math.random()*88) + '%';
+      s.style.background = colors[i % colors.length];
+      s.style.animationDelay = (Math.random()*0.45) + 's';
+      s.style.setProperty('--dx', (Math.random()*180 - 90) + 'px');
+      wrap.appendChild(s);
+      (function(node){ setTimeout(function(){ node.remove(); }, 3400); })(s);
+    }
+  }
+
+  /* ============================================================
+     事件绑定
+     ============================================================ */
+  document.addEventListener('click', function(ev){
+    var t = ev.target;
+    if(t.closest && t.closest('[data-open-wish]')){ ev.preventDefault(); openModal(); return; }
+    if(t.closest && t.closest('[data-close]')){ closeModal(); return; }
+  });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key === 'Escape' && !modal.hidden) closeModal();
+  });
+
+  $all('.pay-tab', modal).forEach(function(tab){
+    tab.addEventListener('click', function(){ setPay(tab.getAttribute('data-pay')); });
+  });
+  $('#paidBtn').addEventListener('click', function(){
+    showStep(2);
+    setTimeout(function(){ $('#nameInput').focus(); }, 60);
+  });
+  $('#backBtn1').addEventListener('click', function(){ showStep(1); });
+  $('#wishInput').addEventListener('input', function(){
+    $('#wishCount').textContent = String(Array.from($('#wishInput').value).length);
+  });
+  $all('.quick button', modal).forEach(function(b){
+    b.addEventListener('click', function(){
+      $('#wishInput').value = b.textContent.trim();
+      $('#wishInput').dispatchEvent(new Event('input'));
+      $('#wishInput').focus();
+    });
+  });
+  $('#submitWishBtn').addEventListener('click', submitWish);
+  $('#downloadCardBtn').addEventListener('click', downloadCard);
+  $('#copyCaptionBtn').addEventListener('click', async function(){
+    if(!lastWish) return;
+    var ok = await copyText(captionFor(lastWish));
+    toast(ok ? '抖音文案已复制' : '复制失败，请手动长按复制');
+  });
+  $('#doneBtn').addEventListener('click', function(){
+    closeModal();
+    var b = document.getElementById('board');
+    if(b && b.scrollIntoView) b.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('#refreshBtn').addEventListener('click', function(){ refreshCloud(true); });
+  $('#copyLinkBtn').addEventListener('click', async function(){
+    var ok = await copyText(location.href.split('#')[0]);
+    toast(ok ? '看板链接已复制' : '复制失败');
+  });
+
+  /* ============================================================
+     启动
+     ============================================================ */
+  (function init(){
+    wishes = mergeWishes(SEEDS, readLS(LS_WISHES, []));
+    pending = mergeWishes(readLS(LS_PENDING, []));
+    render();
+    setPay('alipay');
+    refreshCloud(false);
+    setInterval(function(){ if(document.visibilityState === 'visible' && modal.hidden) refreshCloud(false); }, 45000);
+  })();
+})();
+</script>
+</body>
+</html>
